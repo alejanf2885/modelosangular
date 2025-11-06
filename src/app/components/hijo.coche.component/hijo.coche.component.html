@@ -1,0 +1,16 @@
+<div>
+    <h1>
+        {{ car.marca }} - {{ car.modelo }}
+    </h1>
+    <h2 [ngClass]="car.estado ? 'green' : 'red'">
+        Estado: {{ car.estado ? 'En marcha' : 'Detenido' }}
+
+    </h2>
+    <p>{{ mensaje }}</p>
+    <button (click)="encenderCoche()">
+        Start/Stop
+    </button>
+    <button (click)="acelerarCoche()" [disabled]="!car.estado">
+        Acelerar
+    </button>
+</div>

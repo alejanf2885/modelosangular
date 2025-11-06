@@ -1,0 +1,13 @@
+<div>
+    <h1>Padre Deporte</h1>
+    @if (deporteSeleccionadoPadre != '') {
+        <h3>Deporte Favorito Seleccionado: {{ deporteSeleccionadoPadre }}</h3>
+    }
+    <ul>
+        @for (deporte of deportes; track deporte) {
+            <li>
+                <app-hijo-deporte [sport]="deporte" (deporteSeleccionado)="seleccionarFavoritoPadre($event)"></app-hijo-deporte>
+            </li>
+        }
+    </ul>
+</div>
