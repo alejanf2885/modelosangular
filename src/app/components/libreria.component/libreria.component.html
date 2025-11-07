@@ -1,0 +1,83 @@
+<div class="p-10 bg-gradient-to-tr from-indigo-50 via-gray-50 to-white min-h-screen">
+  <!-- Título principal -->
+  <h1 class="text-5xl font-extrabold text-indigo-700 mb-12 text-center tracking-tight drop-shadow-sm">
+    📚 Librería de Cómics
+  </h1>
+
+  <!-- Formulario para agregar un nuevo cómic -->
+  <form
+    #comicForm="ngForm"
+    class="max-w-5xl mx-auto mb-14 bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg border border-gray-200 p-8 flex flex-col lg:flex-row gap-6 transition-all duration-300"
+  >
+    <input
+      type="text"
+      name="titulo"
+      #cajaNombre
+      placeholder="Título del cómic"
+      required
+      class="flex-1 border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all placeholder-gray-400 text-gray-700 shadow-sm"
+    />
+    <input
+      type="text"
+      name="imagen"
+      #cajaImagen
+      placeholder="URL de la imagen"
+      required
+      class="flex-1 border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all placeholder-gray-400 text-gray-700 shadow-sm"
+    />
+    <input
+      type="text"
+      name="descripcion"
+      #cajaDescripcion
+      placeholder="Descripción del cómic"
+      required
+      class="flex-1 border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all placeholder-gray-400 text-gray-700 shadow-sm"
+    />
+    <button
+      type="button"
+      (click)="createComic()"
+      class="bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white py-3 px-8 rounded-xl transition-all duration-200 font-semibold shadow-md hover:shadow-lg"
+    >
+      ➕ Agregar
+    </button>
+  </form>
+
+  <!-- Cómic favorito -->
+  @if (comicFavorito != null) {
+  <div
+    class="max-w-4xl mx-auto mb-14 bg-white rounded-2xl shadow-xl border-l-8 border-indigo-500 p-8 flex flex-col md:flex-row items-center gap-8 transition-all hover:shadow-2xl duration-300"
+  >
+    <img
+      [src]="comicFavorito.imagen"
+      alt="{{ comicFavorito.titulo }}"
+      class="w-44 h-64 object-cover rounded-xl shadow-md ring-2 ring-indigo-200"
+    />
+    <div class="text-center md:text-left">
+      <h2 class="text-3xl font-extrabold text-indigo-600 mb-2 flex items-center gap-2">
+        ⭐ Favorito
+      </h2>
+      <h3 class="text-2xl font-semibold text-gray-800">
+        {{ comicFavorito.titulo }}
+      </h3>
+      <p class="text-gray-600 text-base mt-3 leading-relaxed">
+        {{ comicFavorito.descripcion }}
+      </p>
+    </div>
+  </div>
+  }
+
+  <!-- Grid de cómics -->
+  <div
+    class="grid gap-10 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 px-4 sm:px-0"
+  >
+    @for (i of comics; track i; let ind = $index) {
+    <app-comic
+      [comic]="i"
+      [index]="$index"
+      (deleteComic)="deleteComic($event)"
+      (seleccionarFavorito)="seleccionarFavorito($event)"
+      class="transition-transform hover:scale-[1.04] hover:shadow-2xl hover:z-10 duration-300"
+    ></app-comic>
+    }
+  </div>
+</div>

@@ -1,1 +1,42 @@
-<p>comic.component works!</p>
+<div
+  class="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 flex flex-col overflow-hidden border border-gray-100"
+>
+  <!-- Imagen -->
+  <div class="relative group">
+    <img
+      [src]="comic.imagen"
+      [alt]="comic.titulo"
+      class="w-full h-56 object-cover transform group-hover:scale-105 transition-transform duration-500"
+    />
+    <div
+      class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+    ></div>
+  </div>
+
+  <!-- Contenido -->
+  <div class="p-5 flex flex-col flex-grow">
+    <h2 class="text-xl font-bold text-gray-900 mb-2 tracking-tight">
+      {{ comic.titulo }}
+    </h2>
+
+    <p class="text-gray-600 text-sm leading-relaxed flex-grow line-clamp-3">
+      {{ comic.descripcion }}
+    </p>
+
+    <!-- Botones -->
+    <div class="mt-5 flex flex-wrap gap-3">
+      <button
+        (click)="seleccionarFavorito.emit(comic)"
+        class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-xl transition-colors duration-200 font-medium shadow-sm hover:shadow-md"
+      >
+        ⭐ Seleccionar
+      </button>
+      <button
+        (click)="deleteComic.emit(index)"
+        class="flex-1 bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-xl transition-colors duration-200 font-medium shadow-sm hover:shadow-md"
+      >
+        🗑 Eliminar
+      </button>
+    </div>
+  </div>
+</div>

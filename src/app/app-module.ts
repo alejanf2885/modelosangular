@@ -10,6 +10,9 @@ import { PadreCocheComponent } from './components/padre.coche.component/padre.co
 import { HijoDeporteComponent } from './components/hijo-deporte.component/hijo-deporte.component';
 import { PadreDeporteComponent } from './components/padre-deporte.component/padre-deporte.component';
 import { ComicComponent } from './components/comic.component/comic.component';
+import { LibreriaComponent } from './components/libreria.component/libreria.component';
+import { ServiceComics } from '../services/service.comics';
+import { provideHttpClient } from '@angular/common/http';
 
 @NgModule({
   declarations: [
@@ -20,16 +23,21 @@ import { ComicComponent } from './components/comic.component/comic.component';
     HijoDeporteComponent,
     PadreDeporteComponent,
     ComicComponent,
+    LibreriaComponent,
     
   ],
   imports: [
     BrowserModule,
     routing,
-    FormsModule
+    FormsModule,
+
 ],
   providers: [
+    provideHttpClient(),
     provideBrowserGlobalErrorListeners(),
-    appRoutingProviders
+    ServiceComics,
+    appRoutingProviders,
+    
   ],
   bootstrap: [App]
 })
